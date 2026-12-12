@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrolysis of Molten Ionic Compounds – Detailed Practice Board</title>
+<style>
+*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;background:#f1f5f9;margin:0;color:#0f172a}
+header{background:#1e3a8a;color:#fff;padding:14px 20px}h1{margin:0;font-size:21px}header p{margin:4px 0 0;font-size:13px;opacity:.85}
+.wrap{max-width:1100px;margin:auto;padding:12px}
+.tabs button{margin:3px;padding:8px 14px;border:0;border-radius:20px;background:#cbd5e1;cursor:pointer;font-size:14px}
+.tabs button.on{background:#1e3a8a;color:#fff}
+canvas{width:100%;background:#fff;border-radius:12px;box-shadow:0 2px 8px #0003;display:block}
+.ctl{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctl button{padding:9px 16px;border:0;border-radius:8px;color:#fff;font-size:15px;cursor:pointer}
+.stages{display:flex;gap:6px;margin-left:auto}.stg{padding:5px 10px;border-radius:14px;background:#e2e8f0;font-size:13px}.stg.on{background:#f59e0b;color:#fff;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 1px 4px #0002}
+.card h3{margin:0 0 6px;font-size:16px;color:#1e3a8a}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #e2e8f0;padding:5px 8px;text-align:left}th{background:#f1f5f9}
+.red{color:#2563eb;font-weight:bold}.ox{color:#dc2626;font-weight:bold}
+.eq{font-size:19px;padding:6px 10px;border-radius:8px;margin:5px 0}
+.cap{background:#fffbeb;border-left:5px solid #f59e0b;padding:10px 14px;margin-top:10px;border-radius:6px;font-size:15px;min-height:48px}
+.q{margin:10px 0;padding-bottom:8px;border-bottom:1px dashed #cbd5e1}.opt{display:block;margin:4px 0;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;background:#fff;width:100%;text-align:left;font-size:14px}
+.opt.good{background:#dcfce7;border-color:#16a34a}.opt.bad{background:#fee2e2;border-color:#dc2626}
+.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{background:#eff6ff;padding:6px 12px;border-radius:8px;font-size:14px}
+.ans{display:none;background:#ecfdf5;border-left:4px solid #16a34a;padding:6px 10px;margin-top:5px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.ctl .tools,.tools button{font-size:13px}.tools button{background:#475569;padding:7px 11px}.tools button.on,.tools [aria-pressed=true]{background:#1e3a8a;outline:2px solid #f59e0b}
+.ali{display:flex;gap:10px;background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0}.ali span{font-size:32px}.legend{font-size:14px;position:sticky;top:0;background:#f1f5f9;padding:6px 0;z-index:2}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 4px 0 10px}#badge{float:right;color:#9a3412}
+#act,#learn,#act~.card{margin-top:10px}#pred:empty{display:none}.lab,.seq{margin:3px;padding:6px 10px}textarea{width:100%}.teacher{display:none}.teach .teacher{display:block}.teach .ans{display:block}
+.lane{position:relative;height:30px}.lane i{position:absolute;left:50%;background:#c2410c;color:#fff;border-radius:20px;padding:3px 8px;animation:l 2.5s infinite}@keyframes l{60%,100%{left:30px}}
+.chip{display:inline-block;margin:3px;padding:5px 10px;border-radius:14px;background:#e2e8f0}.chip.g{background:#bbf7d0}.chip.am{background:#fde68a}.chip.r{background:#fecaca}
+.proj .wrap{max-width:none;zoom:1.25}#rev{display:none;padding:20px}.rv #rev{display:block}.rv header,.rv .wrap{display:none}@media print{#rev button{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+button:focus-visible{outline:3px solid #f59e0b}#walk .ctl button{background:#1e3a8a}#walk #wd button{background:#94a3b8;padding:7px 11px;margin:1px}#walk #wd button.on{background:#f59e0b}#wt{font-size:19px;line-height:1.5}#we{background:#eff6ff;font-weight:bold}</style></head><body>
+<header><div style="font-size:26px;font-weight:bold;letter-spacing:1px">Aasia Khawar</div><h1>⚡ Electrolysis of Molten Ionic Compounds – Detailed Practice Board</h1><p>Heat → melt → switch on → observe → answer. Only molten (no aqueous) electrolytes.</p><div style="margin-top:8px;background:#ffffff22;padding:8px 12px;border-radius:8px;font-size:16px;font-style:italic">“The important thing is not to stop questioning. Curiosity has its own reason for existing.” <span style="font-style:normal;opacity:.85">— Albert Einstein</span></div></header>
+<div class="wrap">
+<div class="ctl tools"><span>Zoom:</span><button data-l="1">Beaker</button><button data-l="2">Ions</button><button data-l="3">Equation</button><button id="pa" aria-pressed="false">Pause and ask</button><button id="tm" aria-pressed="false">Teacher mode</button><button id="pj" aria-pressed="false">Projector</button><button id="cbm" aria-pressed="false">Colour-blind shapes</button><button id="rm" aria-pressed="false">Slow motion</button><button id="rv">Revision page</button></div>
+<div class="tabs" id="tabs"></div><div class="card" id="walk"><h3 id="wh"></h3><div class="ctl"><button id="wp">Play with narration</button><button id="wb">Back</button><button id="wn">Next step</button><button id="wv">Voice: on</button><span id="wd"></span></div><canvas id="wc" width="900" height="430" role="img"></canvas><p id="wt" aria-live="polite"></p><div id="we" class="eq"></div></div>
+<h3>Free exploration</h3><div class="ali"><span aria-hidden="true">🧑‍🔬</span><div><b>Ion Ali</b><div id="say" role="status"></div></div></div>
+<div class="legend"><i style="background:#c2410c"></i>Cation (+) <i style="background:#15803d"></i>Anion (−) <i style="background:#2563eb"></i>Electron, wires only <b id="badge"></b></div>
+<div class="card teacher"><b>Teacher notes</b> (about 5 minutes per scene; all answers shown). Discuss: Why must the compound be molten? Why is a DC supply used? What would change with a different halide?</div>
+<div class="ctl"><button id="heat" style="background:#ea580c">🔥 Heat &amp; melt</button><button id="pw" style="background:#16a34a">Switch ON</button><button id="rs" style="background:#64748b">Reset</button>
+<div class="stages"><span class="stg" id="s1">1 Solid</span><span class="stg" id="s2">2 Molten</span><span class="stg" id="s3">3 Electrolysis</span></div></div>
+<canvas id="c" width="1060" height="500"></canvas>
+<canvas id="c2" width="1060" height="300" style="margin-top:10px"></canvas>
+<div class="cap" id="cap"></div><div id="pred" class="card" aria-live="polite"></div>
+<div class="grid">
+<div class="card"><h3>Live counters</h3><div class="stat"><div>Cations discharged: <b id="n1">0</b></div><div>Anions discharged: <b id="n2">0</b></div><div>Electrons moved: <b id="n3">0</b></div><div>Current: <b id="n4">0 A</b></div></div>
+<p style="font-size:13px;margin:8px 0 0">Electrons moved = charge on ion × ions discharged (e.g. each Al³⁺ needs 3 e⁻).</p></div>
+<div class="card"><h3>Compound data</h3><table id="data"></table></div>
+<div class="card"><h3>Half-equations (OIL RIG)</h3><div id="eqs"></div></div>
+<div class="card"><h3>Why this happens</h3><ul id="why" style="margin:0;padding-left:18px;font-size:14px"></ul></div>
+</div>
+<div class="card" id="ind" style="margin-top:10px;border:2px solid #1e3a8a"><h3>🏭 Industrial use: cryolite in aluminium extraction (Hall–Héroult process)</h3>
+<div class="grid" style="margin-top:0">
+<div><b>Why cryolite (Na₃AlF₆)?</b><ul style="font-size:14px;padding-left:18px;margin:4px 0">
+<li>Pure Al₂O₃ melts at about 2072 °C – too costly and difficult to maintain.</li>
+<li>Alumina dissolves in molten cryolite, so the mixture can be electrolysed at about 950 °C, which saves energy.</li>
+<li>The molten mixture is also the electrolyte: it contains free ions so current can flow.</li>
+<li>Calcium fluoride is often added to the bath as well.</li></ul>
+<b>Steps in the cell</b><ol style="font-size:14px;padding-left:20px;margin:4px 0">
+<li>Purified alumina (from bauxite) is dissolved in molten cryolite.</li>
+<li>A very large direct current passes between carbon anodes and the carbon-lined steel tank (cathode).</li>
+<li>Cathode: Al³⁺ + 3e⁻ → Al. Liquid aluminium sinks to the bottom and is tapped off.</li>
+<li>Anode: 2O²⁻ → O₂ + 4e⁻. The oxygen reacts with the hot carbon: C + O₂ → CO₂.</li>
+<li>Anodes burn away and must be replaced regularly; more alumina is added as it is used up.</li></ol></div>
+<div><b>Key industrial facts</b><table style="margin:4px 0">
+<tr><th>Operating temperature</th><td>about 950–960 °C</td></tr>
+<tr><th>Electricity</th><td>roughly 13–15 kWh per kg of aluminium</td></tr>
+<tr><th>Anode loss</th><td>carbon is consumed, giving CO₂ (a main emission source)</td></tr>
+<tr><th>Future option</th><td>inert anodes would release oxygen instead of CO₂ (still under development)</td></tr></table>
+<b>Why it matters:</b> aluminium is too reactive to be extracted by heating with carbon, so electrolysis is needed. The high electricity use is why smelters are often located near cheap power.
+<p style="font-size:13px;color:#475569;margin:6px 0 0">Click the <b>Al₂O₃</b> tab to see the molten oxide animation.</p></div></div>
+<div class="q" style="margin-top:8px"><b>Practice:</b> Why is cryolite added? <button onclick="this.nextElementSibling.style.display='block'">Show answer</button><div class="ans">It dissolves alumina and lowers the melting point from about 2072 °C to about 950 °C, saving energy and making a conducting liquid.</div></div>
+<div class="q"><b>Practice:</b> Why do the carbon anodes need replacing? <button onclick="this.nextElementSibling.style.display='block'">Show answer</button><div class="ans">Oxygen formed at the anode reacts with the hot carbon to form CO₂, so the anodes gradually burn away.</div></div>
+<div class="q" style="border:0"><b>Practice:</b> Why can aluminium not be extracted using carbon reduction? <button onclick="this.nextElementSibling.style.display='block'">Show answer</button><div class="ans">Aluminium is too reactive (above carbon in the reactivity series), so electrolysis is required.</div></div>
+</div>
+<div class="card" style="margin-top:10px"><h3>Practice – choose the correct answer <span id="score" style="float:right;font-size:14px"></span></h3><div id="mcq"></div></div>
+<div class="card" style="margin-top:10px"><h3>Write-it-yourself questions</h3><div id="qs"></div></div>
+<div class="card" id="act"></div><div class="card" id="learn"></div><div class="card"><h3>My progress (quiz)</h3><div id="track"></div><button id="clr">Reset progress</button></div>
+</div><div id="rev"></div>
+<script>
+const D={
+PbBr2:{tab:"PbBr₂",name:"Lead(II) bromide",mp:"371 °C",cat:{s:"Pb²⁺",c:"#475569",z:2,m:"Pb"},an:{s:"Br⁻",c:"#b45309",z:1,m:"Br"},ratio:[1,2],
+ el:"Inert graphite (or platinum)",cp:"Grey liquid lead forms at the cathode (sinks to the bottom)",ap:"Reddish-brown bromine gas at the anode",
+ ch:"Pb²⁺ + 2e⁻ → Pb",ah:"2Br⁻ → Br₂ + 2e⁻",ov:"PbBr₂(l) → Pb(l) + Br₂(g)",prod:["Lead","Bromine"],use:"Classic lab demonstration (fume cupboard needed).",
+ note:"1 Pb²⁺ : 2 Br⁻ so the charges balance (+2 and −2)."},
+NaCl:{tab:"NaCl",name:"Sodium chloride",mp:"801 °C",cat:{s:"Na⁺",c:"#7c3aed",z:1,m:"Na"},an:{s:"Cl⁻",c:"#16a34a",z:1,m:"Cl"},ratio:[1,1],
+ el:"Graphite anode, steel cathode (Downs cell)",cp:"Silvery sodium metal (molten) at the cathode",ap:"Pale green chlorine gas at the anode",
+ ch:"Na⁺ + e⁻ → Na",ah:"2Cl⁻ → Cl₂ + 2e⁻",ov:"2NaCl(l) → 2Na(l) + Cl₂(g)",prod:["Sodium","Chlorine"],use:"Industrial source of sodium metal (Downs process, CaCl₂ added to lower melting point).",
+ note:"Equal numbers of Na⁺ and Cl⁻. Two e⁻ per Cl₂ means 2 Na form."},
+MgCl2:{tab:"MgCl₂",name:"Magnesium chloride",mp:"714 °C",cat:{s:"Mg²⁺",c:"#0ea5e9",z:2,m:"Mg"},an:{s:"Cl⁻",c:"#16a34a",z:1,m:"Cl"},ratio:[1,2],
+ el:"Graphite anode, steel cathode",cp:"Silvery magnesium metal at the cathode",ap:"Chlorine gas at the anode",
+ ch:"Mg²⁺ + 2e⁻ → Mg",ah:"2Cl⁻ → Cl₂ + 2e⁻",ov:"MgCl₂(l) → Mg(l) + Cl₂(g)",prod:["Magnesium","Chlorine"],use:"Industrial extraction of magnesium.",
+ note:"Mg²⁺ carries 2+, so it needs 2 electrons – same as one Cl₂ gives."},
+KI:{tab:"KI",name:"Potassium iodide",mp:"681 °C",cat:{s:"K⁺",c:"#db2777",z:1,m:"K"},an:{s:"I⁻",c:"#6d28d9",z:1,m:"I"},ratio:[1,1],
+ el:"Inert graphite",cp:"Potassium metal at the cathode",ap:"Purple/brown iodine vapour at the anode",
+ ch:"K⁺ + e⁻ → K",ah:"2I⁻ → I₂ + 2e⁻",ov:"2KI(l) → 2K(l) + I₂(g)",prod:["Potassium","Iodine"],use:"Textbook example of a binary salt.",
+ note:"Same pattern as NaCl – group 1 metal + halogen."},
+ZnCl2:{tab:"ZnCl₂",name:"Zinc chloride",mp:"290 °C",cat:{s:"Zn²⁺",c:"#64748b",z:2,m:"Zn"},an:{s:"Cl⁻",c:"#16a34a",z:1,m:"Cl"},ratio:[1,2],
+ el:"Inert graphite",cp:"Grey zinc metal at the cathode",ap:"Chlorine gas at the anode",
+ ch:"Zn²⁺ + 2e⁻ → Zn",ah:"2Cl⁻ → Cl₂ + 2e⁻",ov:"ZnCl₂(l) → Zn(l) + Cl₂(g)",prod:["Zinc","Chlorine"],use:"Practice example with a low melting point.",
+ note:"Metal ion is reduced, chloride ion is oxidised. Zinc melts at 420 °C, so below that temperature it forms as a solid."},
+Al2O3:{tab:"Al₂O₃",name:"Aluminium oxide (in cryolite)",mp:"2072 °C (≈950 °C with cryolite)",cat:{s:"Al³⁺",c:"#94a3b8",z:3,m:"Al"},an:{s:"O²⁻",c:"#dc2626",z:2,m:"O"},ratio:[2,3],
+ el:"Graphite (carbon) anodes; carbon-lined steel tank as cathode",cp:"Molten aluminium collects at the bottom (cathode)",ap:"Oxygen forms and burns the carbon anode to CO₂",
+ ch:"Al³⁺ + 3e⁻ → Al",ah:"2O²⁻ → O₂ + 4e⁻",ov:"2Al₂O₃(l) → 4Al(l) + 3O₂(g)",prod:["Aluminium","Oxygen"],use:"Hall–Héroult process; anodes must be replaced regularly because they burn away.",
+ note:"2 Al³⁺ : 3 O²⁻ gives +6 and −6. 12 e⁻ move for 4 Al and 3 O₂."}
+};
+let MC=k=>{const d=D[k];return [
+{q:"Which electrode attracts the cations?",o:["Anode (+)","Cathode (−)","Both","Neither"],a:1,e:"Opposite charges attract: positive ions go to the negative cathode."},
+{q:"What happens to "+d.cat.s+" at the cathode?",o:["It loses electrons","It gains electrons","It is unchanged","It becomes a gas"],a:1,e:"Gain of electrons = reduction."},
+{q:"What is formed at the anode?",o:[d.prod[0],d.prod[1],"Hydrogen","Water"],a:1,e:d.ap+"."},
+{q:"Why does the solid not conduct, but the molten liquid does?",o:["Solid has no ions","Ions are fixed in the lattice in the solid and free to move when molten","Electrons flow through the liquid","Solid is too cold"],a:1,e:"Mobile ions carry the charge in the electrolyte."},
+{q:"The anode half-equation is an example of…",o:["Reduction","Oxidation","Neutralisation","Displacement"],a:1,e:"Loss of electrons = oxidation (OIL RIG)."}]};
+const QS=k=>{const d=D[k];return [
+["Write the cathode half-equation.",d.ch],["Write the anode half-equation.",d.ah],["Write the overall equation.",d.ov],
+["How many electrons are transferred per "+d.cat.s+" ion?",d.cat.z+" electron(s)."],["Name the electrodes used and why they are inert.",d.el+". Inert electrodes do not take part in the reaction."],
+["What would you observe at each electrode?","Cathode: "+d.cp+". Anode: "+d.ap+"."]]};
+let lvl=2,cb=false,paused=false,speed=1,clk=0,prev=0,acc=0,cur="PbBr2",stage=1,P=[],B=[],pool=0,cnt=[0,0,0],score=0,done=0;
+const cv=document.getElementById('c'),x=cv.getContext('2d'),W=1060,H=500;
+const L={x:300,y:150,w:460,h:290},CAx=L.x+30,ANx=L.x+L.w-30;
+const R=s=>s>0?18:22;
+function mk(s,i,n){const gx=L.x+60+((i%6)*62),gy=L.y+70+Math.floor(i/6)*48;return{s,gx,gy,x:gx,y:gy,vx:(Math.random()-.5),vy:(Math.random()-.5)}}
+function setup(){P=[];B=[];pool=0;cnt=[0,0,0];const d=D[cur];let list=[];
+ for(let i=0;i<6;i++){for(let j=0;j<d.ratio[0];j++)list.push(1);for(let j=0;j<d.ratio[1];j++)list.push(-1)}
+ // lattice: alternate +/- in a checker pattern when possible
+ const pos=[],cols=7,rows=5;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)pos.push([L.x+50+c*60,L.y+75+r*46,(r+c)%2]);
+ const cat=list.filter(v=>v>0).length,an=list.length-cat;
+ let nc=0,na=0;const total=list.length;
+ for(const q of pos){if(P.length>=total)break;const s=q[2]?1:-1;
+  if(s>0&&nc>=cat)continue;if(s<0&&na>=an)continue;if(s>0)nc++;else na++;
+  P.push({s,gx:q[0],gy:q[1],x:q[0],y:q[1],vx:0,vy:0})}
+ while(P.length<total){P.push({s:-1,gx:L.x+60,gy:L.y+60,x:L.x+60,y:L.y+60,vx:0,vy:0})}
+ stage=1;on=false;ui()}
+let on=false;
+function ui(){document.getElementById('pw').textContent=on?"Switch OFF":"Switch ON";document.getElementById('pw').style.background=on?"#dc2626":"#16a34a";
+ for(let i=1;i<=3;i++)document.getElementById('s'+i).className='stg'+((stage==i||(i==3&&stage==3))?' on':'');
+ const st=stage==1?1:(on?3:2);for(let i=1;i<=3;i++)document.getElementById('s'+i).className='stg'+(st==i?' on':'');
+ const d=D[cur];const caps={
+ 1:"<b>Solid:</b> "+d.name+" is an ionic lattice. Ions are held in fixed positions, only vibrating, so there are <b>no free ions</b> and the bulb stays off. Press <b>Heat &amp; melt</b>.",
+ 2:"<b>Molten:</b> "+(cur=="Al2O3"?"aluminium oxide is dissolved in molten cryolite at about 950 °C.":"the lattice has broken down above "+d.mp+".")+" Ions now move freely. Switch ON the power supply.",
+ 3:"<b>Electrolysis:</b> "+d.cat.s+" ions migrate to the cathode and gain electrons (reduction). "+d.an.s+" ions migrate to the anode and lose electrons (oxidation). Electrons travel through the wire from anode to cathode."};
+ document.getElementById('cap').innerHTML=caps[st];}
+function info(){const d=D[cur];
+ document.getElementById('data').innerHTML=`<tr><th>Formula / name</th><td>${d.tab} – ${d.name}</td></tr><tr><th>Melting point</th><td>${d.mp}</td></tr><tr><th>Cation → cathode</th><td>${d.cat.s} (${d.cat.z}+)</td></tr><tr><th>Anion → anode</th><td>${d.an.s} (${d.an.z}−)</td></tr><tr><th>Ion ratio</th><td>${d.ratio[0]} : ${d.ratio[1]}</td></tr><tr><th>Electrodes</th><td>${d.el}</td></tr><tr><th>Cathode product</th><td>${d.prod[0]}</td></tr><tr><th>Anode product</th><td>${d.prod[1]}</td></tr><tr><th>Use</th><td>${d.use}</td></tr>`;
+ document.getElementById('eqs').innerHTML=`<div class="eq" style="background:#eff6ff"><span class="red">Cathode (−) Reduction:</span><br>${d.ch}</div><div class="eq" style="background:#fef2f2"><span class="ox">Anode (+) Oxidation:</span><br>${d.ah}</div><div class="eq" style="background:#f0fdf4"><b>Overall:</b><br>${d.ov}</div>`;
+ document.getElementById('why').innerHTML=`<li>${d.note}</li><li>Only molten: ions are free to move, so current can flow.</li><li>Cations are attracted to the negative electrode; anions to the positive electrode.</li><li>Oxidation Is Loss, Reduction Is Gain of electrons.</li><li>No water, so no H⁺ or OH⁻ compete – the products come directly from the compound.</li>`;
+ score=0;done=0;document.getElementById('score').textContent="";
+ document.getElementById('mcq').innerHTML=MC(cur).map((m,i)=>`<div class="q"><b>${i+1}. ${m.q}</b>${m.o.map((o,j)=>`<button class="opt" onclick="pick(this,${i},${j})">${o}</button>`).join('')}<div class="ans" id="e${i}">${m.e}</div></div>`).join('');
+ document.getElementById('qs').innerHTML=QS(cur).map((q,i)=>`<div class="q">${i+1}. ${q[0]} <button onclick="this.nextElementSibling.style.display='block'" style="margin-left:6px">Show answer</button><div class="ans">${q[1]}</div></div>`).join('');
+ const t=document.getElementById('tabs');t.innerHTML="";for(const k in D){const b=document.createElement('button');b.textContent=D[k].tab;b.className=k==cur?'on':'';b.onclick=()=>{cur=k;setup();info()};t.appendChild(b)}
+ ui()}
+function pick(btn,i,j){const m=MC(cur)[i];const sib=btn.parentNode.querySelectorAll('.opt');if(btn.parentNode.dataset.d)return;btn.parentNode.dataset.d=1;
+ sib.forEach((b,k)=>{if(k==m.a)b.classList.add('good')});if(j==m.a)score++;else btn.classList.add('bad');done++;
+ document.getElementById('e'+i).style.display='block';document.getElementById('score').textContent="Score: "+score+" / "+done}
+document.getElementById('heat').onclick=()=>{if(stage==1){stage=2;for(const p of P){p.vx=(Math.random()-.5);p.vy=(Math.random()-.5)}}ui()};
+document.getElementById('pw').onclick=()=>{if(stage==1){document.getElementById('cap').innerHTML="⚠️ The bulb will not light: the solid has no free ions. Press <b>Heat &amp; melt</b> first.";return}on=!on;ui()};
+document.getElementById('rs').onclick=()=>{setup();info()};
+function step(){const d=D[cur];if(stage==1){for(const p of P){p.x=p.gx+Math.sin(Date.now()/60+p.gx)*1.5;p.y=p.gy+Math.cos(Date.now()/70+p.gy)*1.5}return}
+ for(const p of P){p.vx+=(Math.random()-.5)*.3;p.vy+=(Math.random()-.5)*.3;if(on)p.vx+=(p.s>0?-1:1)*.07;
+  p.vx=Math.max(-2.3,Math.min(2.3,p.vx));p.vy=Math.max(-1.5,Math.min(1.5,p.vy));p.x+=p.vx*.5;p.y+=p.vy*.5;
+  if(p.y<L.y+45||p.y>L.y+L.h-14)p.vy*=-1;if(p.x<L.x+15||p.x>L.x+L.w-15)p.vx*=-1;
+  if(on){if(p.s>0&&p.x<CAx+16){pool=Math.min(pool+.3,45);cnt[0]++;cnt[2]+=d.cat.z;p.x=L.x+L.w-70-Math.random()*100;p.y=L.y+60+Math.random()*(L.h-90)}
+   if(p.s<0&&p.x>ANx-16){cnt[1]++;for(let k=0;k<2;k++)B.push({x:ANx-6+Math.random()*10,y:L.y+L.h-40-Math.random()*60,r:3+Math.random()*4});p.x=L.x+60+Math.random()*100;p.y=L.y+60+Math.random()*(L.h-90)}}}
+ for(const b of B){b.y-=.6;b.x+=Math.sin(b.y/9)*.5}B=B.filter(b=>b.y>L.y+30)}
+function wrap(t,x0,y,w,lh){const ws=t.split(" ");let l="";for(const s of ws){if(x.measureText(l+s).width>w&&l){x.fillText(l,x0,y);y+=lh;l=""}l+=s+" "}x.fillText(l,x0,y)}
+function circ(px,py,r,c,t){x.beginPath();x.arc(px,py,r,0,7);x.fillStyle=c;x.fill();x.fillStyle="#fff";x.font="bold 15px sans-serif";x.textAlign="center";x.fillText(t,px,py+4)}
+function arrow(x1,y1,x2,y2,c,t){x.strokeStyle=c;x.fillStyle=c;x.lineWidth=3;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();const a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-10*Math.cos(a-.4),y2-10*Math.sin(a-.4));x.lineTo(x2-10*Math.cos(a+.4),y2-10*Math.sin(a+.4));x.fill();x.font="17px sans-serif";x.textAlign="center";x.fillText(t,(x1+x2)/2,y1-8)}
+function draw(){const d=D[cur];x.clearRect(0,0,W,H);
+ const liq=stage==2;x.fillStyle=stage==1?"#e2e8f0":"#fde68a";x.fillRect(L.x,L.y+40,L.w,L.h-40);
+ x.strokeStyle="#334155";x.lineWidth=4;x.beginPath();x.moveTo(L.x,L.y);x.lineTo(L.x,L.y+L.h);x.lineTo(L.x+L.w,L.y+L.h);x.lineTo(L.x+L.w,L.y);x.stroke();
+ x.fillStyle="#475569";x.fillRect(L.x-20,L.y+L.h+4,L.w+40,10);
+ if(stage>1)for(let i=0;i<6;i++){x.fillStyle="#f97316";x.beginPath();x.moveTo(L.x+40+i*70,L.y+L.h+14);x.quadraticCurveTo(L.x+30+i*70,L.y+L.h+40,L.x+40+i*70,L.y+L.h+50+Math.sin(Date.now()/150+i)*6);x.quadraticCurveTo(L.x+60+i*70,L.y+L.h+36,L.x+40+i*70,L.y+L.h+14);x.fill()}
+ x.fillStyle="#111";x.fillRect(CAx-9,62,18,L.y+L.h-90);x.fillRect(ANx-9,62,18,L.y+L.h-130);
+ x.fillStyle="#0f172a";x.font="bold 19px sans-serif";x.textAlign="center";x.fillText("CATHODE (−)",CAx,L.y-12);x.fillText("ANODE (+)",ANx,L.y-12);
+ // circuit
+ const wy=30;x.strokeStyle="#334155";x.lineWidth=3;x.beginPath();x.moveTo(CAx,62);x.lineTo(CAx,wy);x.lineTo(CAx-120,wy);x.stroke();
+ x.beginPath();x.moveTo(ANx,62);x.lineTo(ANx,wy);x.lineTo(ANx+120,wy);x.stroke();
+ // battery & bulb
+ x.fillStyle="#fff";x.strokeStyle="#334155";x.fillRect(CAx-250,10,130,40);x.strokeRect(CAx-250,10,130,40);x.fillStyle="#111";x.font="17px sans-serif";x.fillText("DC supply",CAx-185,35);
+ x.beginPath();x.moveTo(CAx-250,wy);x.lineTo(CAx-290,wy);x.lineTo(CAx-290,100);x.stroke();
+ x.fillStyle="#fff";x.fillRect(ANx+120,10,130,40);x.strokeRect(ANx+120,10,130,40);x.fillStyle="#111";x.fillText("Bulb",ANx+170,35);
+ const lit=on&&stage>1;x.beginPath();x.arc(ANx+215,30,0,0,1);
+ x.beginPath();x.arc(ANx+215,30,14,0,7);x.fillStyle=lit?"#fde047":"#e5e7eb";x.fill();if(lit){x.shadowColor="#fde047";x.shadowBlur=25;x.fill();x.shadowBlur=0}x.strokeStyle="#334155";x.stroke();
+ x.beginPath();x.moveTo(ANx+250,wy);x.lineTo(ANx+290,wy);x.lineTo(ANx+290,100);x.lineTo(CAx-290,100);x.stroke();
+ if(lit&&lvl>1){for(let i=0;i<10;i++){const t=((Date.now()/45+i*40)%400)/400;let px,py;
+   // path anode -> bulb -> back-wire -> supply -> cathode
+   const pts=[[ANx,62],[ANx,wy],[ANx+120,wy],[ANx+290,wy],[ANx+290,100],[CAx-290,100],[CAx-290,wy],[CAx-120,wy],[CAx,wy],[CAx,62]];
+   let len=0,seg=[];for(let k=0;k<pts.length-1;k++){const l=Math.hypot(pts[k+1][0]-pts[k][0],pts[k+1][1]-pts[k][1]);seg.push(l);len+=l}
+   let s=t*len,k=0;while(s>seg[k]){s-=seg[k];k++}const f=s/seg[k];px=pts[k][0]+(pts[k+1][0]-pts[k][0])*f;py=pts[k][1]+(pts[k+1][1]-pts[k][1])*f;
+   x.fillStyle="#2563eb";x.beginPath();x.arc(px,py,4,0,7);x.fill()}
+  x.fillStyle="#2563eb";x.font="15px sans-serif";x.fillText("e⁻ flow in wire (anode → cathode)",ANx+20,118)}
+ else{x.fillStyle="#64748b";x.font="15px sans-serif";x.fillText(stage==1?"No free ions – no current":"Power OFF",CAx-80,118)}
+ if(pool>0){x.fillStyle="#8b95a1";x.fillRect(L.x+6,L.y+L.h-pool,90,pool);x.fillStyle="#fff";x.font="15px sans-serif";pool>16&&x.fillText(d.cat.m+"(l)",L.x+51,L.y+L.h-pool/2+4)}
+ for(const p of P){const q=p.s>0?d.cat:d.an;circ(p.x,p.y,R(p.s),q.c,q.s)}
+ for(const b of B){x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fillStyle=d.gas+"aa";x.fill();x.strokeStyle="#fff";x.lineWidth=1;x.stroke()}
+ // side labels
+ x.textAlign="left";x.fillStyle="#1e3a8a";x.font="bold 17px sans-serif";lvl==3&&x.fillText("Cathode half-equation",20,190);x.font="18px sans-serif";x.font="bold 19px sans-serif";lvl==3&&x.fillText(d.ch,20,214);
+ x.fillStyle="#b91c1c";x.font="bold 17px sans-serif";lvl==3&&x.fillText("Anode half-equation",L.x+L.w+30,190);x.font="18px sans-serif";x.font="bold 19px sans-serif";lvl==3&&x.fillText(d.ah,L.x+L.w+30,214);
+ if(lvl>1&&on&&stage>1){arrow(L.x+L.w/2-20,L.y+L.h-25,CAx+25,L.y+L.h-25,d.cat.c,d.cat.s+" →cathode");arrow(L.x+L.w/2+20,L.y+L.h-25,ANx-25,L.y+L.h-25,d.an.c,d.an.s+" →anode")}
+ x.fillStyle="#0f172a";x.font="17px sans-serif";x.textAlign="left";
+ if(on&&pool>4){x.fillStyle="#1d4ed8";x.font="bold 17px sans-serif";wrap("✔ "+d.cp,20,260,265,22)}
+ if(on&&B.length>2){x.fillStyle="#b91c1c";x.font="bold 17px sans-serif";wrap("✔ "+d.ap,L.x+L.w+30,260,255,22)}
+ x.fillStyle="#334155";x.font="15px sans-serif";x.fillText("Key: ● cation (+)  ● anion (−)",20,H-14);
+ document.getElementById('n1').textContent=cnt[0];document.getElementById('n2').textContent=cnt[1];document.getElementById('n3').textContent=cnt[2];
+ document.getElementById('n4').textContent=lit?"≈ 2.0 A":"0 A"}
+
+const c2=document.getElementById('c2'),y=c2.getContext('2d');
+const lerp=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t)),ez=t=>t*t*(3-2*t);
+function sup(n,s){return (s>0?"+":"−")+(Math.abs(n)==1?"":Math.abs(n))}
+function ball(px,py,r,c,t){y.beginPath();y.arc(px,py,r,0,7);y.fillStyle=c;y.fill();y.strokeStyle="#fff";y.lineWidth=2;y.stroke();y.fillStyle="#fff";y.font="bold 17px sans-serif";y.textAlign="center";y.fillText(t,px,py+6)}
+function elec(px,py){y.beginPath();y.arc(px,py,9,0,7);y.fillStyle="#2563eb";y.fill();y.fillStyle="#fff";y.font="bold 12px sans-serif";y.textAlign="center";y.fillText("e⁻",px,py+4)}
+
+function curly(x1,y1,cx,cy,x2,y2,col,lab){const a=.6+.4*Math.sin(Date.now()/250);y.save();y.globalAlpha=a;y.strokeStyle=col;y.fillStyle=col;y.lineWidth=5;y.lineCap="round";y.setLineDash([]);
+ y.beginPath();y.moveTo(x1,y1);y.quadraticCurveTo(cx,cy,x2,y2);y.stroke();const an=Math.atan2(y2-cy,x2-cx);
+ y.beginPath();y.moveTo(x2,y2);y.lineTo(x2-16*Math.cos(an-.45),y2-16*Math.sin(an-.45));y.lineTo(x2-16*Math.cos(an+.45),y2-16*Math.sin(an+.45));y.closePath();y.fill();y.restore();
+ y.fillStyle=col;y.font="bold 18px sans-serif";y.textAlign="center";y.fillText(lab,cx,cy-6)}
+function draw2(){const d=D[cur];const T=(clk%16000)/16000;y.clearRect(0,0,1060,300);
+ y.fillStyle="#f8fafc";y.fillRect(0,0,520,300);y.fillStyle="#fef2f2";y.fillRect(540,0,520,300);
+ y.textAlign="center";y.font="bold 20px sans-serif";y.fillStyle="#1d4ed8";y.fillText("CATHODE (−): ions GAIN electrons = Reduction",260,28);
+ y.fillStyle="#b91c1c";y.fillText("ANODE (+): ions LOSE electrons = Oxidation",800,28);
+ // cathode
+ y.fillStyle="#111";y.fillRect(20,50,50,200);y.fillStyle="#fff";y.font="bold 15px sans-serif";y.fillText("(−)",45,240);
+ for(let i=0;i<3;i++){const q=((Date.now()/36+i*20)%60)/60;elec(45,36+q*20)}
+ const z=d.cat.z,sy=150,ix=lerp(470,112,ez(T/0.35));
+ const k=Math.max(0,Math.min(z,Math.floor((T-0.35)/0.3*z)+(T>=0.35?1:0)));
+ if(T>=0.35&&T<0.65){for(let i=0;i<z;i++){const st=0.35+i*0.3/z,u=(T-st)/(0.3/z*1.2);if(u>0&&u<1){elec(lerp(55,ix-22,u),lerp(150+(i-(z-1)/2)*26,sy+(i-(z-1)/2)*18,u))}}}
+ const got=T<0.35?0:T>=0.65?z:Math.min(z,Math.floor((T-0.35)/0.3*z+0.5));
+ const ch=z-got;let py=sy;if(T>0.8)py=lerp(sy,222,ez((T-0.8)/0.15));
+ if(ch>0)ball(ix,py,28,d.cat.c,d.cat.s);else ball(ix<112?112:ix,py,24,d.cat.c,d.cat.m);
+ y.font="bold 18px sans-serif";y.fillStyle="#0f172a";y.textAlign="center";
+ y.fillText(ch>0?"Charge: "+sup(ch,1):"Charge: 0 (neutral atom)",300,100);
+ y.font="17px sans-serif";y.fillStyle="#1e293b";
+ y.fillText(T<0.35?"1. Cation "+d.cat.s+" is attracted to the negative cathode":T<0.65?"2. Electrons from the wire are transferred to the ion ("+got+" of "+z+")":"3. "+d.cat.m+" atom formed → "+d.prod[0].toLowerCase()+" deposited",300,275);
+ y.font="bold 18px sans-serif";y.fillStyle="#1d4ed8";y.fillText(d.ch,300,60+0);
+ // anode
+ const ex=990,n=2,az=d.an.z;y.fillStyle="#111";y.fillRect(ex,50,50,200);y.fillStyle="#fff";y.font="bold 15px sans-serif";y.textAlign="center";y.fillText("(+)",ex+25,240);
+ for(let i=0;i<3;i++){const q=((Date.now()/36+i*20)%60)/60;elec(ex+25,56-q*20)}
+ const ay=[105,195],ax=lerp(580,ex-34,ez(T/0.3));
+ const rel=T<0.3?0:T>=0.6?az:Math.min(az,Math.floor((T-0.3)/0.3*az+0.5));
+ if(T>=0.3&&T<0.6){for(let j=0;j<2;j++)for(let i=0;i<az;i++){const st=0.3+i*0.3/az,u=(T-st)/(0.3/az*1.2);if(u>0&&u<1)elec(lerp(ax+20,ex+10,u),ay[j]+(i-(az-1)/2)*20)}}
+ let u=T>0.75?(T-0.75)/0.25:0;
+ for(let j=0;j<2;j++){let px=ax,py2=ay[j];if(T>0.75){py2=lerp(ay[j],150,ez(Math.min(1,u*2)));px=ax-ez(u)*150}
+  if(rel<az)ball(px,py2,30,d.an.c,d.an.s);else ball(px,py2,26,d.an.c,d.an.m)}
+ if(T>0.85){y.strokeStyle="#fff";y.lineWidth=5;const bx=ax-ez(u)*150;y.beginPath();y.moveTo(bx,135);y.lineTo(bx,165);y.stroke();
+  y.fillStyle="#0f172a";y.font="bold 20px sans-serif";y.textAlign="center";y.fillText(d.ah.split("→")[1].split("+")[0].trim()+" (gas)",bx-70,155)}
+ y.font="bold 18px sans-serif";y.fillStyle="#0f172a";y.textAlign="center";
+ y.fillText(rel<az?"Charge on each ion: −"+(az-rel>1?(az-rel):"")+"":"Charge: 0 (neutral atoms)",800,60+22);
+ y.font="17px sans-serif";y.fillStyle="#1e293b";
+ y.fillText(T<0.3?"1. Anions "+d.an.s+" are attracted to the positive anode":T<0.6?"2. Each ion gives "+az+" e⁻ to the anode ("+rel+" of "+az+")":T<0.75?"3. Neutral "+d.an.m+" atoms form":"4. Two atoms bond → molecule leaves as gas",800,275);
+ y.font="bold 18px sans-serif";y.fillStyle="#b91c1c";y.fillText(d.ah,800,56+0)
+ if(T>0.3&&T<0.72)curly(72,112,92,64,ix-4,sy-32,"#2563eb",z+" e⁻");
+ if(T>0.26&&T<0.66){for(let j=0;j<2;j++){const yy=ay[j];const up=j==0;curly(ex-24,up?yy-30:yy+30,ex-48,up?yy-78:yy+84,ex+2,up?yy-44:yy+44,"#2563eb",az+" e⁻")}}
+ y.fillStyle="#475569";y.font="14px sans-serif";y.textAlign="center";y.fillText("blue arrows = movement of electrons",530,292)}
+
+function loop(t=0){const dt=Math.min(50,t-prev);prev=t;if(!paused){clk+=dt*speed;acc+=speed;while(acc>=1){step();acc--}}draw();draw2();requestAnimationFrame(loop)}
+setup();info();loop();
+</script><script>
+const $=i=>document.getElementById(i),KEY='ak_molten';
+let st={best:{},seen:{}};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const HOOK={PbBr2:"How can a melted white solid turn into a shiny metal and a brown gas?",NaCl:"Some street lamps glow orange with sodium. Where does sodium come from?",MgCl2:"What helps make some laptop cases so light?",KI:"Why might a tiny amount of an iodine compound be in your table salt?",ZnCl2:"Why does a galvanised bucket resist rusting? First, meet zinc.",Al2O3:"Where does the aluminium in a drink can come from?"};
+const G={PbBr2:"#92400e",NaCl:"#84a31a",MgCl2:"#84a31a",KI:"#7e22ce",ZnCl2:"#84a31a",Al2O3:"#60a5fa"};
+for(const k in D){D[k].cat.c="#c2410c";D[k].an.c="#15803d";D[k].gas=G[k]}
+const keys=Object.keys(D),say=h=>$('say').innerHTML=h;
+circ=(px,py,r,c,t)=>{if(lvl==1)return;x.beginPath();if(cb&&t.includes('⁻'))x.rect(px-r,py-r,2*r,2*r);else x.arc(px,py,r,0,7);x.fillStyle=c;x.fill();x.fillStyle="#fff";x.font="bold 15px sans-serif";x.textAlign="center";x.fillText(t,px,py+4)};
+const step0=step;let last=0,fl=0,flash="";
+step=()=>{step0();const d=D[cur];if(cnt[0]>last){flash="REDUCTION: "+d.ch;fl=Date.now();if(!st.seen[cur]){st.seen[cur]=1;save()}}last=cnt[0];
+ if(on&&lvl==3&&Date.now()-fl>1800&&cnt[1]){flash="OXIDATION: "+d.ah;fl=Date.now()}};
+const draw0=draw;draw=()=>{draw0();if(on&&lvl==3&&flash){x.fillStyle=flash[0]=='R'?"#1d4ed8":"#b91c1c";x.fillRect(330,154,400,30);x.fillStyle="#fff";x.font="bold 17px sans-serif";x.textAlign="center";x.fillText(flash,530,175)}};
+function level(n){lvl=n;$('c2').style.display=n==3?'block':'none';document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',+b.dataset.l==n))}
+function go(n){cur=keys[(keys.indexOf(cur)+n+keys.length)%keys.length];setup();info()}
+function predict(){const d=D[cur],o=[d.prod[0],d.prod[1],"Hydrogen"].sort(()=>Math.random()-.5);
+ $('pred').innerHTML="<b>Predict: what forms at the cathode (−)?</b> "+o.map(v=>`<button class="opt">${v}</button>`).join('');
+ $('pred').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.textContent==d.prod[0];
+  $('pred').innerHTML=ok?`✅ Correct: ${d.ch}. Now watch.`:`❌ ${d.cat.s} is positive, so only it is pulled to the − cathode. ${b.textContent=="Hydrogen"?"There is no water, so no hydrogen.":"The anion is repelled."}<div class="lane"><span>−</span><i>${d.cat.s}</i></div>`;
+  on=true;ui();say(`<b>Careful!</b> ${d.an.s} is negative: it goes to the <b>positive anode</b>. Electrons travel only in the wires; only ions move through the liquid.`)})}
+const pw0=$('pw').onclick;$('pw').onclick=()=>{if(stage>1&&!on){predict();$('pred').scrollIntoView({block:'nearest'})}else pw0()};
+const MC0=MC;MC=k=>MC0(k).map((m,i)=>{const r=(i+keys.indexOf(k))%4;return{...m,o:m.o.map((v,j)=>m.o[(j+r)%4]),a:(m.a-r+4)%4}});
+const pick0=pick;pick=(b,i,j)=>{pick0(b,i,j);if(done==5){st.best[cur]=Math.max(score,st.best[cur]||0);save();track()}};
+function track(){$('track').innerHTML=keys.map(k=>{const s=st.best[k];return`<span class="chip ${s==null?'':s>=4?'g':s>=3?'am':'r'}">${D[k].tab}: ${s==null?'not done':s+'/5 '+(s>=4?'Green':s>=3?'Amber':'Red')}</span>`}).join('')}
+function acts(){const d=D[cur];
+ const labs=["cathode","anode","cation","anion","electrolyte"],hint=["Negative electrode","Positive electrode","Moves to the − electrode","Moves to the + electrode","Molten liquid that conducts"];
+ const sel=id=>`<select id="${id}" aria-label="number of electrons"><option>?</option><option>1</option><option>2</option><option>3</option><option>4</option></select>`;
+ const eA=d.an.z*2;
+ $('act').innerHTML=`<h3>Activities</h3><p><b>Match the labels.</b> Drag a label, or tap it then tap a box.</p><div>${[...labs].reverse().map(l=>`<button draggable="true" class="lab">${l}</button>`).join('')}</div>${hint.map((h,i)=>`<button class="opt drop" data-a="${labs[i]}">${h}: ____</button>`).join('')}
+ <p><b>Equation builder.</b> ${d.cat.s} + ${sel('e1')} e⁻ → ${d.cat.m} &nbsp; | &nbsp; 2${d.an.s} → ${d.an.m}₂ + ${sel('e2')} e⁻ <button id="chk">Check</button> <span id="fb" role="status"></span></p>
+ <p><b>Spot the mistake.</b> Tap the wrong statement.</p>${[["Cations move to the cathode.",0],["Electrons flow through the molten liquid.",1],[d.cat.s+" is reduced by gaining electrons.",0]].map(a=>`<button class="opt spot" data-w="${a[1]}">${a[0]}</button>`).join('')}
+ <p><b>Put aluminium extraction in order.</b> <span id="ord"></span></p><div>${[["Dissolve alumina in cryolite",2],["Tap off aluminium",4],["Mine bauxite",0],["Electrolyse",3],["Purify to alumina",1]].map(a=>`<button class="seq" data-n="${a[1]}">${a[0]}</button>`).join('')}</div>
+ <p><b>Exam style</b></p>${[["State what is formed at each electrode. [2]",d.prod[0]+" at the cathode (1); "+d.prod[1]+" at the anode (1)."],["Describe what happens to "+d.cat.s+" at the cathode. [2]","Gains electrons (1) to form "+d.cat.m+" atoms; reduction (1)."],["Explain why the solid does not conduct but the molten compound does. [2]","Solid: ions held in fixed positions (1). Molten: ions free to move and carry charge (1)."],["Suggest why this is done in a fume cupboard or with care. [1]","Very high temperature, and toxic products such as halogen vapour may form (1)."]].map(q=>`<div class="q">${q[0]}<br><textarea rows="2" aria-label="your answer"></textarea><button onclick="this.nextElementSibling.style.display='block'">Compare with model answer</button><div class="ans">${q[1]}</div></div>`).join('')}`;
+ let held,n=0;const put=(t,v)=>{const ok=t.dataset.a==v;t.textContent=t.textContent.split(':')[0]+': '+(ok?v:'try again');t.className='opt drop '+(ok?'good':'bad')};
+ $('act').querySelectorAll('.lab').forEach(b=>{b.onclick=()=>held=b.textContent;b.ondragstart=e=>{held=b.textContent;e.dataTransfer.setData('text',held)}});
+ $('act').querySelectorAll('.drop').forEach(t=>{t.onclick=()=>held&&put(t,held);t.ondragover=e=>e.preventDefault();t.ondrop=e=>{e.preventDefault();put(t,held)}});
+ $('chk').onclick=()=>$('fb').textContent=+$('e1').value==d.cat.z&&+$('e2').value==eA?'✅ Charges balance.':'❌ Total charge must be equal on both sides of the arrow.';
+ $('act').querySelectorAll('.spot').forEach(b=>b.onclick=()=>b.classList.add(+b.dataset.w?'good':'bad'));
+ $('act').querySelectorAll('.seq').forEach(b=>b.onclick=()=>{if(+b.dataset.n==n){b.disabled=true;n++;$('ord').textContent+=(n>1?' → ':'')+b.textContent}else $('ord').title='Try another step'})}
+const info0=info;info=()=>{info0();const d=D[cur],i=keys.indexOf(cur),nx=D[keys[(i+1)%keys.length]];last=0;flash="";$('pred').innerHTML="";
+ say(`<b>${HOOK[cur]}</b> Heat the ${d.name.toLowerCase()}, then switch on.`);
+ $('badge').textContent=cur=="Al2O3"?"Industrial cell: very high temperature":"⚠ Fume cupboard: very hot, toxic vapours possible";
+ $('learn').innerHTML=`<b>What we learned:</b> molten ${d.tab} gives ${d.prod[0].toLowerCase()} at the cathode and ${d.prod[1].toLowerCase()} at the anode. <button id="nx">Next: what about molten ${nx.tab}?</button>`;$('nx').onclick=()=>go(1);
+ $('c').setAttribute('aria-label','Electrolysis cell for molten '+d.name);acts();track()};
+function rev(){$('rev').innerHTML=`<button onclick="window.print()">Print</button> <button onclick="document.body.classList.remove('rv')">Close</button><h2>Half-equations: molten electrolysis (Aasia Khawar)</h2><table><tr><th>Compound</th><th>Cathode (reduction)</th><th>Anode (oxidation)</th></tr>${keys.map(k=>`<tr><th>${D[k].tab}</th><td class="red">${D[k].ch}</td><td class="ox">${D[k].ah}</td></tr>`).join('')}</table>`;document.body.classList.add('rv')}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>level(+b.dataset.l));
+const tg=(id,f)=>$(id).onclick=()=>{const v=$(id).getAttribute('aria-pressed')!='true';$(id).setAttribute('aria-pressed',v);f(v)};
+tg('pa',v=>{paused=v;if(v)say("<b>Pause and ask:</b> Which way is each ion moving, and why? What is happening to electrons in the wire?")});
+tg('tm',v=>document.body.classList.toggle('teach',v));
+tg('pj',v=>{document.body.classList.toggle('proj',v);v?document.documentElement.requestFullscreen?.():document.fullscreenElement&&document.exitFullscreen()});
+tg('cbm',v=>cb=v);tg('rm',v=>speed=v?.35:1);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('rm').click();
+$('rv').onclick=rev;$('clr').onclick=()=>{st={best:{},seen:{}};save();track()};
+addEventListener('keydown',e=>{if(/TEXTAREA|SELECT|INPUT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1);if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();$('pa').click()}});
+level(2);info();
+</script><script>
+(()=>{
+const c=$('wc'),g=c.getContext('2d'),gcd=(a,b)=>b?gcd(b,a%b):a;
+const AN={PbBr2:"bromide",NaCl:"chloride",MgCl2:"chloride",KI:"iodide",ZnCl2:"chloride",Al2O3:"oxide"};
+let n=0,t=0,playing=false,voice=true,prevT=0;
+const info_=()=>{const d=D[cur],z=d.cat.z,a=d.an.z,E=2*a*z/gcd(2*a,z);return{d,z,a,E,nC:E/z,nA:E/a,M:E/(2*a),m:d.prod[0].toLowerCase(),nm:d.prod[1].toLowerCase(),an:AN[cur]}};
+const el=k=>k+(k==1?" electron":" electrons");
+function steps(){const q=info_(),{d,z,a,E,nC,nA,M,m,nm,an}=q;return[
+["The solid",`In solid ${d.name.toLowerCase()}, positive ${m} ions and negative ${an} ions are held in a lattice. They can vibrate but cannot move about, so no current flows.`,`${d.cat.s} and ${d.an.s} fixed in place`],
+[cur=="Al2O3"?"Dissolve in cryolite":"Heat and melt",cur=="Al2O3"?"Aluminium oxide is dissolved in molten cryolite at about 950 degrees. The ions are now free to move.":`Heating breaks down the lattice. In the molten liquid the ions are free to move, so it can conduct.`,"Free ions = an electrolyte"],
+["Switch on",`The d.c. supply pushes electrons through the wire to the left electrode, making it the negative cathode. It pulls electrons away from the right electrode, making it the positive anode.`,"Electrons move in the wires only"],
+["Ions move",`Opposite charges attract. Positive ${m} ions move to the negative cathode. Negative ${an} ions move to the positive anode.`,"Cations to cathode, anions to anode"],
+["At the cathode",`Each ${m} ion gains ${el(z)} and becomes a neutral ${m} atom. Gaining electrons is reduction.`,d.ch],
+["At the anode",`Each ${an} ion loses ${el(a)} to the anode and becomes a neutral atom. Losing electrons is oxidation.`,d.ah],
+["Products appear",`The ${m} collects at the cathode. The ${nm} atoms join in pairs to make ${nm} molecules, which bubble off as gas.${cur=="Al2O3"?" The hot oxygen also reacts with the carbon anode, making carbon dioxide.":""}`,`Cathode: ${m}. Anode: ${nm}.`],
+["Electrons balance",`To balance, ${nC} ${m} ${nC==1?"ion gains":"ions gain"} ${el(E)} while ${nA} ${an} ions lose ${el(E)}. Electrons gained always equal electrons lost.`,d.ov]]}
+const dot=(px,py,r,col,s)=>{g.beginPath();if(cb&&s.includes('⁻')&&s!='e⁻')g.rect(px-r,py-r,2*r,2*r);else g.arc(px,py,r,0,7);g.fillStyle=col;g.fill();g.fillStyle="#fff";g.font=`bold ${r>12?15:11}px sans-serif`;g.textAlign="center";g.fillText(s,px,py+4)};
+const txt=(s,px,py,col="#0f172a",f=17)=>{g.fillStyle=col;g.font=`bold ${f}px sans-serif`;g.textAlign="center";g.fillText(s,px,py)};
+const mix=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
+function paint(){const q=info_(),{d,nC,nA,a,z,M}=q,u=Math.min(1,t/3500),N=nC+nA;g.clearRect(0,0,900,430);
+ g.fillStyle=n?"#fef3c7":"#e2e8f0";g.fillRect(130,150,640,250);
+ g.strokeStyle="#334155";g.lineWidth=4;g.strokeRect(130,150,640,250);
+ g.beginPath();g.moveTo(185,170);g.lineTo(185,45);g.lineTo(715,45);g.lineTo(715,170);g.stroke();
+ g.fillStyle="#1f2937";g.fillRect(170,120,30,250);g.fillRect(700,120,30,250);
+ g.fillStyle="#fff";g.fillRect(380,22,140,46);g.strokeRect(380,22,140,46);txt("− d.c. +",450,51);
+ txt(n>1?"Cathode (−)":"Electrode",185,420);txt(n>1?"Anode (+)":"Electrode",715,420);
+ if(n>1)for(let i=0;i<8;i++){const s=((t/3000+i/8)%1);
+  const path=s<.5?(s<.2?mix([715,170],[715,45],s*5):mix([715,45],[520,45],(s-.2)/.3)):(s<.8?mix([380,45],[185,45],(s-.5)/.3):mix([185,45],[185,170],(s-.8)*5));dot(...path,9,"#2563eb","e⁻")}
+ const rows=(i,k,px)=>[px,275+(i-(k-1)/2)*Math.min(54,220/k)];
+ for(let i=0;i<N;i++){const isC=i<nC,j=isC?i:i-nC,k=isC?nC:nA;
+  const lat=[330+(i%5)*60,215+Math.floor(i/5)*60],free=[300+(i*137)%300+Math.sin(t/500+i)*14,200+(i*89)%160+Math.cos(t/600+i)*12],end=rows(j,k,isC?232:668);
+  let p=n==0?[lat[0]+Math.sin(t/60+i)*2,lat[1]]:n==1?mix(lat,free,u):n==2?free:n==3?mix(free,end,u):end;
+  const done=isC?(n>4||(n==4&&u>.7)):(n>5||(n==5&&u>.7));
+  if(n==6&&!isC){const pair=Math.floor(j/2),mid=rows(pair,M,668);p=mix(end,[mid[0]+(j%2?13:-13),mid[1]-u*70],u);}
+  if(n==6&&isC)p=mix(end,[232+i*4,385],u);
+  if(n==7){p=isC?[232+i*4,385]:[655+(j%2)*26,rows(Math.floor(j/2),M,0)[1]-70]}
+  dot(p[0],p[1],isC&&n>=6?18:20,isC?(done?"#6b7280":"#c2410c"):(done?d.gas:"#15803d"),done?(isC?d.cat.m:d.an.m):(isC?d.cat.s:d.an.s));
+  if((n==4&&isC||n==5&&!isC)&&u<=.7){const k2=isC?z:a;for(let e=0;e<k2;e++){const from=isC?[200,p[1]+(e-(k2-1)/2)*14]:[p[0]+20,p[1]+(e-(k2-1)/2)*14],to=isC?[p[0]-20,from[1]]:[700,from[1]];dot(...mix(from,to,u/.7),7,"#2563eb","")}}}
+ if(n==3){txt("← positive ions",340,135,"#c2410c");txt("negative ions →",560,135,"#15803d")}
+ if(n==4)txt("REDUCTION: gains electrons",450,135,"#1d4ed8",20);
+ if(n==5)txt("OXIDATION: loses electrons",450,135,"#b91c1c",20);
+ if(n==7)txt(`${q.E} e⁻ gained  =  ${q.E} e⁻ lost`,450,135,"#1d4ed8",22);}
+const speak=s=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();if(voice&&playing)speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(s.replace("d.c.","D C")),{lang:'en-GB',rate:.9}))};
+function show(k){const s=steps();n=Math.max(0,Math.min(7,k));t=0;
+ $('wh').textContent=`Step ${n+1} of 8: ${s[n][0]}`;$('wt').textContent=s[n][1];$('we').textContent=s[n][2];
+ $('wd').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i==n));c.setAttribute('aria-label',s[n][1]);speak(s[n][1])}
+function play(v){playing=v;$('wp').textContent=v?"Pause":"Play with narration";if(v)show(n);else window.speechSynthesis?.cancel()}
+$('wd').innerHTML=Array.from({length:8},(_,i)=>`<button aria-label="step ${i+1}">${i+1}</button>`).join('');
+$('wd').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));
+$('wp').onclick=()=>{if(!playing&&n==7)n=0;play(!playing)};$('wb').onclick=()=>show(n-1);$('wn').onclick=()=>show(n+1);
+$('wv').onclick=()=>{voice=!voice;$('wv').textContent="Voice: "+(voice?"on":"off");speak($('wt').textContent)};
+const i0=info;info=()=>{i0();play(false);show(0)};
+(function f(now=0){const dt=Math.min(50,now-prevT);prevT=now;if(!paused)t+=dt*speed;paint();
+ if(playing&&t>Math.max(6000,$('wt').textContent.length*65)&&!window.speechSynthesis?.speaking){n<7?show(n+1):play(false)}requestAnimationFrame(f)})();
+show(0);
+})();
+</script></body></html>
